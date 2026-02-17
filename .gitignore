@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Output files
+yatay_fotograflar.txt
+dikey_fotograflar.txt
+*.log
+
+# Test images (kullanıcılar kendi test dosyalarını ekleyebilir)
+test_images/
+sample_images/
+
+# Input/Output folders content (klasörler kalır ama içerik gitignore'da)
+compressor/input/*
+!compressor/input/.gitkeep
+compressor/output/*
+!compressor/output/.gitkeep
