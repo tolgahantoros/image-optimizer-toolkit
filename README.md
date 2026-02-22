@@ -26,7 +26,15 @@ Modern görüntü optimizasyon araçları koleksiyonu. PNG'den JPEG'e dönüşt�
 - Original files are replaced only if compressed size is smaller
 - Shows exact MB saved and compression percentage
 
-### 3. Utility Tools
+### 3. Clothing Photo Organizer ⭐ NEW
+- **GUI Version**: Modern drag-and-drop interface
+- **CLI Version**: Batch process multiple clothing folders
+- Reorganize from angle-based to color-based structure
+- Automatically detect colors from filenames
+- Preview mode (dry-run) before actual processing
+- Perfect for e-commerce product photography
+
+### 4. Utility Tools
 - **Orientation Checker**: Analyze landscape vs portrait images
 - **Landscape Lister**: Export list of landscape photos with folder structure
 - **Folder Compressor**: Command-line tool for recursive compression
@@ -100,6 +108,56 @@ Place images in `input/` folder, compressed versions will be saved to `output/`
 python compress_folder.py /path/to/folder [jpeg_quality] [png_level]
 ```
 Default: JPEG quality 85%, PNG level 6
+
+### Clothing Photo Organizer
+
+Reorganizes product photos from angle-based folders to color-based folders.
+
+**Before:**
+```
+Tshirt/
+  ├── on/     (front photos: black, white, khaki)
+  ├── arka/   (back photos: black, white, khaki)
+  ├── sag/    (right side: black, white, khaki)
+  └── sol/    (left side: black, white, khaki)
+```
+
+**After:**
+```
+Tshirt/
+  ├── siyah/  (black: on.jpg, arka.jpg, sag.jpg, sol.jpg)
+  ├── beyaz/  (white: on.jpg, arka.jpg, sag.jpg, sol.jpg)
+  └── haki/   (khaki: on.jpg, arka.jpg, sag.jpg, sol.jpg)
+```
+
+#### GUI Version
+```bash
+python reorganize_by_color_gui.py
+```
+- Drag and drop clothing folder or main folder
+- Select "Process ALL clothing folders" for batch processing
+- Use "Preview mode" to see changes before applying
+- Watch real-time progress
+
+#### CLI Version
+```bash
+# Single clothing folder (preview)
+python reorganize_by_color.py /path/to/Tshirt --dry-run
+
+# Single clothing folder (actual process)
+python reorganize_by_color.py /path/to/Tshirt
+
+# All clothing folders in main directory
+python reorganize_by_color.py /path/to/ClothingPhotos --all
+
+# Preview all folders first
+python reorganize_by_color.py /path/to/ClothingPhotos --all --dry-run
+```
+
+**Color Detection:**
+Automatically detects colors from filenames (Turkish & English):
+- Turkish: siyah, beyaz, haki, gri, lacivert, mavi, kırmızı, yeşil, sarı, mor, pembe, bordo, vizon, bej, etc.
+- English: black, white, grey, navy, blue, red, green, yellow, purple, pink, maroon, beige, etc.
 
 ### Utility Tools
 
@@ -228,7 +286,14 @@ python compress_folder.py ./social-media 80 3
    - JPEG kalite ayarlı sıkıştırma
    - Kazanılan MB ve yüzde gösterir
 
-3. **Yardımcı Araçlar**
+3. **Kıyafet Fotoğrafı Düzenleyici** ⭐ YENİ
+   - Açı bazlı klasörlerden renk bazlı klasörlere dönüştürme
+   - Dosya isimlerinden otomatik renk tespiti
+   - Önizleme modu (değişiklikleri göster, uygulama)
+   - Toplu işleme desteği
+   - E-ticaret ürün fotoğrafları için ideal
+
+4. **Yardımcı Araçlar**
    - Oryantasyon kontrolü (yatay/dikey)
    - Yatay fotoğraf listeleme
    - Alt klasör desteği
@@ -254,6 +319,15 @@ python image_compressor_gui.py
 ```
 Kalite ayarları: ⚙️ butonu
 
+#### Kıyafet Fotoğrafı Düzenleyici (GUI)
+```bash
+python reorganize_by_color_gui.py
+```
+- Klasörü sürükle-bırak
+- "TÜM kıyafet klasörlerini işle" seçeneğini işaretle
+- "Önizleme modu" ile önce kontrol et
+- Gerçek zamanlı ilerleme takibi
+
 #### Komut Satırı
 ```bash
 # Klasör sıkıştırma
@@ -261,6 +335,29 @@ python compress_folder.py "C:\Fotograflar" 85 6
 
 # PNG'den JPEG'e
 python png_to_jpeg.py "C:\Fotograflar" --quality 95
+
+# Kıyafet fotoğrafları düzenleme (önce önizleme)
+python reorganize_by_color.py "C:\Kiyafetler\Tshirt" --dry-run
+
+# Gerçek işlem
+python reorganize_by_color.py "C:\Kiyafetler\Tshirt"
+
+# Tüm kıyafetler için toplu işlem
+python reorganize_by_color.py "C:\Kiyafetler" --all
+```
+
+**Renk Tespiti:**
+Dosya isimlerinden otomatik tespit eder:
+- Türkçe: siyah, beyaz, haki, gri, lacivert, mavi, kırmızı, yeşil, sarı, turuncu, mor, pembe, kahverengi, bordo, vizon, bej, ekru vs.
+- English: black, white, grey, navy, blue, red, green, yellow, orange, purple, pink, brown, maroon, beige vs.
+
+**Yapı Değişimi:**
+```
+Öncesi: Tshirt/on/siyah_on.jpg, beyaz_on.jpg
+        Tshirt/arka/siyah_arka.jpg, beyaz_arka.jpg
+
+Sonrası: Tshirt/siyah/on.jpg, arka.jpg
+         Tshirt/beyaz/on.jpg, arka.jpg
 ```
 
 ### Beklenen Sonuçlar
